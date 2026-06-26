@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أعمال عثمان حربي - الاستشارات التعليمية الدولية</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --navy-mid: #0d2247;
+  --navy-light: #1a3a6b;
+  --blue: #1e5fae;
+  --blue-bright: #2575d0;
+  --gold: #c9922a;
+  --gold-light: #e8b84b;
+  --gold-pale: #f5d78e;
+  --white: #ffffff;
+  --off-white: #f8f9ff;
+  --glass-bg: rgba(255,255,255,0.07);
+  --glass-border: rgba(201,146,42,0.25);
+  --text-muted: rgba(255,255,255,0.65);
+  --shadow-gold: 0 0 40px rgba(201,146,42,0.2);
+  --shadow-blue: 0 20px 60px rgba(10,22,40,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ─── NAVBAR ─── */
+.navbar-brand-text { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.4rem; }
+.navbar-brand-text span { color: var(--gold-light); }
+
+#mainNav {
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,146,42,0.15);
+  padding: 14px 0;
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+#mainNav.scrolled {
+  padding: 8px 0;
+  background: rgba(10,22,40,0.98);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+.nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 6px 14px !important;
+  border-radius: 6px;
+  transition: all 0.3s;
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 14px; left: 14px;
+  height: 2px;
+  background: var(--gold-light);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  border-radius: 2px;
+}
+.nav-link:hover { color: var(--gold-light) !important; }
+.nav-link:hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy) !important;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 20px !important;
+  box-shadow: 0 4px 20px rgba(201,146,42,0.3);
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 25px rgba(201,146,42,0.45); }
+.nav-cta::after { display: none; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #050d1a 0%, #0a1628 40%, #0d2247 100%);
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(37,117,208,0.25) 0%, transparent 70%); top: -100px; right: -100px; animation: drift 8s ease-in-out infinite alternate; }
+.orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(201,146,42,0.18) 0%, transparent 70%); bottom: -50px; left: -50px; animation: drift 10s ease-in-out infinite alternate-reverse; }
+.orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(37,117,208,0.15) 0%, transparent 70%); top: 50%; left: 30%; animation: drift 12s ease-in-out infinite alternate; }
+
+@keyframes drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px, 20px) scale(1.05); } }
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,146,42,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,146,42,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,146,42,0.12);
+  border: 1px solid rgba(201,146,42,0.35);
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 24px;
+  animation: fadeSlideDown 0.8s ease forwards;
+}
+.hero-badge i { font-size: 0.9rem; }
+
+.hero-title {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  animation: fadeSlideDown 0.8s ease 0.15s both;
+}
+.hero-title .accent { color: var(--gold-light); }
+.hero-title .underline-gold {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.9;
+  max-width: 580px;
+  margin-bottom: 36px;
+  animation: fadeSlideDown 0.8s ease 0.3s both;
+}
+
+.hero-actions { animation: fadeSlideDown 0.8s ease 0.45s both; gap: 14px; }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 32px;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 6px 30px rgba(201,146,42,0.35);
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(201,146,42,0.5); color: var(--navy); }
+
+.btn-outline-glass {
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 14px 32px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-outline-glass:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.45); color: white; transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  animation: fadeSlideDown 0.8s ease 0.6s both;
+  flex-wrap: wrap;
+}
+.hero-stat-val {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+.hero-visual {
+  animation: fadeSlideLeft 1s ease 0.3s both;
+  position: relative;
+}
+.hero-card-float {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+}
+.hero-card-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(37,117,208,0.08) 0%, rgba(201,146,42,0.05) 100%);
+}
+.destination-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 4px;
+  transition: all 0.3s;
+}
+.destination-pill:hover { background: rgba(201,146,42,0.15); border-color: var(--gold); }
+.flag { font-size: 1.2rem; }
+.mini-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201,146,42,0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mini-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.floating-badge {
+  position: absolute;
+  background: rgba(10,22,40,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201,146,42,0.3);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  animation: floatY 3s ease-in-out infinite;
+}
+.floating-badge.pos-1 { top: -18px; left: -20px; animation-delay: 0s; }
+.floating-badge.pos-2 { bottom: 30px; left: -28px; animation-delay: 1.5s; }
+.floating-badge .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot-green { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+.dot-gold { background: var(--gold-light); box-shadow: 0 0 6px var(--gold-light); }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ─── SECTIONS ─── */
+section { padding: 90px 0; }
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,146,42,0.1);
+  border: 1px solid rgba(201,146,42,0.25);
+  border-radius: 50px;
+  padding: 5px 16px;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+.section-title .gold { color: var(--gold-light); }
+.section-sub {
+  color: rgba(255,255,255,0.62);
+  font-size: 1rem;
+  line-height: 1.9;
+  max-width: 600px;
+}
+.section-divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+  margin: 16px 0 20px;
+}
+
+/* ─── ABOUT ─── */
+#about { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+.about-img-wrap {
+  position: relative;
+  border-radius: 24px;
+  overflow: visible;
+}
+.about-img-main {
+  border-radius: 24px;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  color: rgba(201,146,42,0.3);
+  border: 1px solid rgba(201,146,42,0.2);
+  box-shadow: var(--shadow-gold);
+}
+.about-exp-badge {
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  border-radius: 16px;
+  padding: 20px 24px;
+  text-align: center;
+  font-weight: 900;
+  box-shadow: var(--shadow-gold);
+}
+.about-exp-badge .num { font-size: 2.2rem; line-height: 1; }
+.about-exp-badge .lbl { font-size: 0.75rem; font-weight: 700; }
+.about-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.about-feature-icon {
+  width: 48px; height: 48px;
+  background: rgba(201,146,42,0.1);
+  border: 1px solid rgba(201,146,42,0.25);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-light);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.about-feature:hover .about-feature-icon { background: var(--gold); color: var(--navy); transform: scale(1.1); }
+.about-feature-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+.about-feature-desc { color: rgba(255,255,255,0.62); font-size: 0.88rem; line-height: 1.7; }
+
+/* ─── SERVICES ─── */
+#services { background: var(--navy); }
+.service-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 32px 28px;
+  height: 100%;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0);
+  transition: transform 0.4s;
+  border-radius: 20px 20px 0 0;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(37,117,208,0.06) 0%, rgba(201,146,42,0.04) 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  border-radius: 20px;
+}
+.service-card:hover { transform: translateY(-8px); border-color: rgba(201,146,42,0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.35), var(--shadow-gold); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover::after { opacity: 1; }
+.service-icon {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, rgba(201,146,42,0.15), rgba(37,117,208,0.15));
+  border: 1px solid rgba(201,146,42,0.2);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+  transition: all 0.3s;
+  position: relative; z-index: 1;
+}
+.service-card:hover .service-icon { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); transform: scale(1.1) rotate(5deg); }
+.service-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; position: relative; z-index: 1; }
+.service-desc { color: rgba(255,255,255,0.62); font-size: 0.88rem; line-height: 1.8; position: relative; z-index: 1; }
+.service-link { color: var(--gold-light); font-size: 0.85rem; font-weight: 600; text-decoration: none; margin-top: 16px; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.3s; position: relative; z-index: 1; }
+.service-link:hover { gap: 10px; color: var(--gold); }
+
+/* ─── DESTINATIONS ─── */
+#destinations { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+.dest-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 280px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.dest-card:hover { transform: translateY(-6px); }
+.dest-bg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+.dest-card:hover .dest-bg { transform: scale(1.08); }
+.dest-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(10,22,40,0.92) 0%, rgba(10,22,40,0.4) 60%, transparent 100%);
+}
+.dest-content {
+  position: absolute; bottom: 0; right: 0; left: 0;
+  padding: 24px;
+}
+.dest-flag { font-size: 2rem; margin-bottom: 8px; }
+.dest-name { font-weight: 800; font-size: 1.2rem; margin-bottom: 4px; }
+.dest-programs { color: rgba(255,255,255,0.65); font-size: 0.82rem; }
+.dest-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: rgba(201,146,42,0.9);
+  color: var(--navy);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+.dest-1 .dest-bg { background: linear-gradient(135deg, #1a3a6b, #0d2247); }
+.dest-2 .dest-bg { background: linear-gradient(135deg, #0a3d2e, #0d2247); }
+.dest-3 .dest-bg { background: linear-gradient(135deg, #3d1a0a, #0d2247); }
+.dest-4 .dest-bg { background: linear-gradient(135deg, #1a0a3d, #0d2247); }
+.dest-5 .dest-bg { background: linear-gradient(135deg, #1a2e3d, #0d2247); }
+.dest-6 .dest-bg { background: linear-gradient(135deg, #2e3d1a, #0d2247); }
+.dest-emoji { font-size: 5rem; opacity: 0.15; position: absolute; top: 50%; right: 50%; transform: translate(50%,-50%); }
+
+/* ─── SCHOLARSHIPS ─── */
+#scholarships { background: var(--navy); }
+.scholarship-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(201,146,42,0.2);
+  border-radius: 20px;
+  padding: 28px;
+  transition: all 0.35s ease;
+  height: 100%;
+}
+.scholarship-card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: var(--shadow-gold); }
+.schol-icon { font-size: 2.5rem; margin-bottom: 16px; }
+.schol-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+.schol-amount { color: var(--gold-light); font-size: 1.3rem; font-weight: 900; margin-bottom: 8px; }
+.schol-desc { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.7; }
+.schol-tag {
+  display: inline-block;
+  background: rgba(37,117,208,0.15);
+  border: 1px solid rgba(37,117,208,0.3);
+  color: #7bb3f0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 50px;
+  margin-top: 12px;
+}
+
+/* ─── PROCESS ─── */
+#process { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+.process-step {
+  text-align: center;
+  position: relative;
+  padding: 0 16px;
+}
+.process-step::after {
+  content: '';
+  position: absolute;
+  top: 40px; left: 0;
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(201,146,42,0.4));
+}
+.process-step:last-child::after { display: none; }
+.step-number {
+  width: 80px; height: 80px;
+  background: var(--glass-bg);
+  border: 2px solid rgba(201,146,42,0.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  position: relative;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.step-number:hover { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); transform: scale(1.1); border-color: transparent; }
+.step-icon { font-size: 1.4rem; }
+.step-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+.step-desc { color: rgba(255,255,255,0.6); font-size: 0.84rem; line-height: 1.7; }
+
+/* ─── STATS ─── */
+#stats {
+  background: linear-gradient(135deg, var(--navy-mid) 0%, #0d1f3d 100%);
+  position: relative;
+  overflow: hidden;
+}
+#stats::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(201,146,42,0.08) 0%, transparent 70%);
+}
+.stat-box {
+  text-align: center;
+  padding: 40px 24px;
+  border: 1px solid rgba(201,146,42,0.15);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+.stat-box:hover { border-color: rgba(201,146,42,0.4); transform: translateY(-4px); box-shadow: var(--shadow-gold); }
+.stat-num {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 8px;
+  font-family: 'Cairo', sans-serif;
+}
+.stat-plus { color: var(--gold); }
+.stat-label { color: rgba(255,255,255,0.7); font-size: 0.9rem; font-weight: 500; }
+
+/* ─── TESTIMONIALS ─── */
+#testimonials { background: var(--navy); }
+.testimonial-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 32px;
+  height: 100%;
+  position: relative;
+  transition: all 0.35s ease;
+}
+.testimonial-card:hover { border-color: rgba(201,146,42,0.3); transform: translateY(-5px); box-shadow: var(--shadow-gold); }
+.quote-icon {
+  font-size: 3rem;
+  color: var(--gold);
+  opacity: 0.3;
+  line-height: 1;
+  margin-bottom: 12px;
+  font-family: Georgia, serif;
+}
+.test-text { color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.9; margin-bottom: 24px; }
+.test-author { display: flex; align-items: center; gap: 14px; }
+.test-avatar {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1.1rem;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.test-name { font-weight: 700; font-size: 0.92rem; }
+.test-info { color: rgba(255,255,255,0.55); font-size: 0.8rem; }
+.test-stars { color: var(--gold-light); font-size: 0.8rem; margin-bottom: 4px; }
+.test-university { color: var(--gold); font-size: 0.78rem; font-weight: 600; }
+
+/* ─── FAQ ─── */
+#faq { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+.faq-item {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.faq-item.active { border-color: rgba(201,146,42,0.35); }
+.faq-question {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: none;
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 20px 24px;
+  text-align: right;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+}
+.faq-question:hover { background: rgba(201,146,42,0.06); }
+.faq-icon {
+  width: 28px; height: 28px;
+  background: rgba(201,146,42,0.15);
+  border: 1px solid rgba(201,146,42,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s;
+  color: var(--gold-light);
+  font-size: 0.75rem;
+}
+.faq-item.active .faq-icon { background: var(--gold); color: var(--navy); transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding: 0 24px;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+.faq-answer.open { max-height: 300px; padding: 0 24px 20px; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--navy); }
+.contact-wrap {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+}
+.contact-wrap::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(201,146,42,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.contact-info-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 28px;
+}
+.contact-info-icon {
+  width: 46px; height: 46px;
+  background: rgba(201,146,42,0.12);
+  border: 1px solid rgba(201,146,42,0.25);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-info-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 2px; }
+.contact-info-val { font-weight: 600; font-size: 0.95rem; }
+.form-control-custom {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.92rem;
+  transition: all 0.3s;
+  outline: none;
+  direction: rtl;
+}
+.form-control-custom::placeholder { color: rgba(255,255,255,0.35); }
+.form-control-custom:focus {
+  border-color: rgba(201,146,42,0.5);
+  background: rgba(255,255,255,0.09);
+  box-shadow: 0 0 0 3px rgba(201,146,42,0.1);
+}
+.form-label-custom { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: rgba(255,255,255,0.8); }
+.social-links { display: flex; gap: 12px; margin-top: 32px; }
+.social-link {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.social-link:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); transform: translateY(-3px); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: linear-gradient(180deg, var(--navy-mid) 0%, #050d1a 100%);
+  border-top: 1px solid rgba(201,146,42,0.15);
+  padding: 60px 0 24px;
+}
+.footer-brand { font-size: 1.5rem; font-weight: 900; margin-bottom: 16px; }
+.footer-brand span { color: var(--gold-light); }
+.footer-desc { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.8; }
+.footer-title { font-weight: 700; font-size: 0.95rem; color: var(--gold-light); margin-bottom: 20px; }
+.footer-link { display: block; color: rgba(255,255,255,0.55); font-size: 0.86rem; text-decoration: none; margin-bottom: 10px; transition: all 0.3s; }
+.footer-link:hover { color: var(--gold-light); padding-right: 4px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; margin-top: 40px; color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeSlideLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 991px) {
+  #hero { padding: 100px 0 60px; }
+  .hero-visual { margin-top: 40px; }
+  .floating-badge { display: none; }
+  .contact-wrap { padding: 30px 20px; }
+}
+@media (max-width: 576px) {
+  .hero-stats { gap: 20px; }
+  .hero-stat-val { font-size: 1.5rem; }
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: linear-gradient(90deg, var(--navy-mid), var(--navy-light));
+  border-bottom: 1px solid rgba(201,146,42,0.12);
+  padding: 7px 0;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.65);
+}
+.topbar a { color: var(--gold-light); text-decoration: none; }
+
+/* success toast */
+.success-toast {
+  position: fixed;
+  bottom: 30px; left: 30px;
+  background: linear-gradient(135deg, #0f4c29, #1a7a45);
+  border: 1px solid #22c55e;
+  border-radius: 12px;
+  padding: 16px 24px;
+  color: white;
+  font-weight: 600;
+  z-index: 9999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s ease;
+  display: flex; align-items: center; gap: 10px;
+}
+.success-toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar d-none d-md-block">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex gap-4">
+        <span><i class="fas fa-phone-alt ms-1 text-warning"></i> <a href="tel:+966500000000">+966 50 000 0000</a></span>
+        <span><i class="fas fa-envelope ms-1 text-warning"></i> <a href="mailto:info@oharbi.sa">info@oharbi.sa</a></span>
+      </div>
+      <div class="d-flex gap-3">
+        <span><i class="fas fa-clock ms-1"></i> الأحد - الخميس: 9ص - 6م</span>
+        <span>🌐 عربي | English</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-text" href="#">
+      <span>أعمال</span> عثمان حربي
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fas fa-bars text-warning"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">خدماتنا</a></li>
+        <li class="nav-item"><a class="nav-link" href="#destinations">وجهات الدراسة</a></li>
+        <li class="nav-item"><a class="nav-link" href="#scholarships">المنح الدراسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="#process">آلية العمل</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">قصص النجاح</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">الأسئلة الشائعة</a></li>
+      </ul>
+      <a href="#contact" class="btn-gold nav-cta" style="text-decoration:none; font-size:0.9rem; padding:10px 22px !important;">
+        <i class="fas fa-paper-plane"></i> تواصل معنا
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+  <div class="container position-relative" style="z-index:2; padding-top:80px;">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="hero-badge">
+          <i class="fas fa-award"></i>
+          الشريك الموثوق لمستقبلك الأكاديمي
+        </div>
+        <h1 class="hero-title">
+          ابدأ رحلتك نحو<br>
+          <span class="underline-gold">الجامعات العالمية</span><br>
+          <span style="font-size:75%; font-weight:600; color:rgba(255,255,255,0.7)">مع أعمال عثمان حربي</span>
+        </h1>
+        <p class="hero-sub">
+          نُرافقك في كل خطوة من رحلتك التعليمية الدولية — من اختيار التخصص المثالي حتى القبول في أرقى الجامعات، والحصول على التأشيرة والمنح الدراسية.
+        </p>
+        <div class="hero-actions d-flex flex-wrap">
+          <a href="#contact" class="btn-gold">
+            <i class="fas fa-rocket"></i> ابدأ مجاناً الآن
+          </a>
+          <a href="#process" class="btn-outline-glass">
+            <i class="fas fa-play-circle"></i> كيف نعمل
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-val">+5000</div>
+            <div class="hero-stat-label">طالب نجحوا معنا</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">+200</div>
+            <div class="hero-stat-label">جامعة شريكة</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">+30</div>
+            <div class="hero-stat-label">دولة حول العالم</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">98%</div>
+            <div class="hero-stat-label">نسبة القبول</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual position-relative">
+          <div class="floating-badge pos-1">
+            <div class="dot dot-green"></div>
+            <span>✅ قبول جامعي مضمون</span>
+          </div>
+          <div class="floating-badge pos-2">
+            <div class="dot dot-gold"></div>
+            <span>🏆 منح دراسية تصل 100%</span>
+          </div>
+          <div class="hero-card-float">
+            <div class="text-center mb-20" style="margin-bottom:20px">
+              <div style="color:var(--gold-light); font-size:0.78rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:0.8; margin-bottom:10px">وجهاتنا الدراسية</div>
+              <div class="d-flex flex-wrap justify-content-center">
+                <div class="destination-pill"><span class="flag">🇬🇧</span> المملكة المتحدة</div>
+                <div class="destination-pill"><span class="flag">🇺🇸</span> الولايات المتحدة</div>
+                <div class="destination-pill"><span class="flag">🇨🇦</span> كندا</div>
+                <div class="destination-pill"><span class="flag">🇦🇺</span> أستراليا</div>
+                <div class="destination-pill"><span class="flag">🇩🇪</span> ألمانيا</div>
+                <div class="destination-pill"><span class="flag">🇫🇷</span> فرنسا</div>
+                <div class="destination-pill"><span class="flag">🇯🇵</span> اليابان</div>
+                <div class="destination-pill"><span class="flag">🇳🇱</span> هولندا</div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-icon"><i class="fas fa-graduation-cap"></i></div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700">آخر قبول — Harvard University</div>
+                <div style="font-size:0.75rem; color:rgba(255,255,255,0.5)">برنامج MBA • منحة جزئية 70%</div>
+              </div>
+              <div style="color:#22c55e; font-size:0.75rem; font-weight:700; margin-right:auto; margin-left:0">✓ مقبول</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-icon" style="background:linear-gradient(135deg,#2575d0,#1e5fae)"><i class="fas fa-passport"></i></div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700">تأشيرة طالب — المملكة المتحدة</div>
+                <div style="font-size:0.75rem; color:rgba(255,255,255,0.5)">University of Oxford • UK Student Visa</div>
+              </div>
+              <div style="color:#22c55e; font-size:0.75rem; font-weight:700; margin-right:auto; margin-left:0">✓ صادرة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5 reveal">
+        <div class="about-img-wrap">
+          <div class="about-img-main">
+            <i class="fas fa-university"></i>
+          </div>
+          <div class="about-exp-badge">
+            <div class="num">15+</div>
+            <div class="lbl">سنة من الخبرة</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal reveal-delay-2">
+        <div class="section-eyebrow">من نحن</div>
+        <h2 class="section-title">رواد الاستشارات التعليمية <span class="gold">الدولية</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-sub mb-4">
+          أعمال عثمان حربي شركة رائدة متخصصة في الاستشارات التعليمية الدولية، تأسست عام 2009 لتكون الجسر الذي يربط الطلاب العرب بأفضل الجامعات والمؤسسات الأكاديمية حول العالم. نؤمن أن التعليم الجيد هو حق للجميع.
+        </p>
+        <div class="about-feature">
+          <div class="about-feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <div>
+            <div class="about-feature-title">معتمدون وموثوقون</div>
+            <div class="about-feature-desc">معتمدون من أكثر من 200 جامعة دولية، ومرخصون من الجهات التعليمية المحلية والدولية.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon"><i class="fas fa-users"></i></div>
+          <div>
+            <div class="about-feature-title">فريق من المتخصصين</div>
+            <div class="about-feature-desc">يضم فريقنا 50+ مستشاراً تعليمياً يحملون شهادات دولية وخبرات أكاديمية من جامعات مرموقة.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon"><i class="fas fa-handshake"></i></div>
+          <div>
+            <div class="about-feature-title">دعم متكامل 360°</div>
+            <div class="about-feature-desc">نوفر خدمات متكاملة من الاستشارة الأولى وحتى وصولك إلى الجامعة وما بعد التخرج.</div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold d-inline-flex" style="margin-top:10px">
+          <i class="fas fa-arrow-left"></i> احجز استشارتك المجانية
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">خدماتنا</div>
+      <h2 class="section-title">خدمات شاملة <span class="gold">لمسيرتك الأكاديمية</span></h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="section-sub mx-auto text-center">نقدم مجموعة متكاملة من الخدمات التعليمية التي تضمن حصولك على أفضل الفرص الدراسية حول العالم.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-1">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-university"></i></div>
+          <div class="service-title">القبول الجامعي</div>
+          <div class="service-desc">نساعدك في اختيار الجامعة والتخصص المناسب، وإعداد ملفات التقديم الكاملة، وضمان القبول في أفضل المؤسسات الأكاديمية العالمية.</div>
+          <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-2">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-award"></i></div>
+          <div class="service-title">المنح الدراسية</div>
+          <div class="service-desc">نبحث لك عن أفضل المنح الدراسية المتاحة ونساعدك في تقديم طلبات احترافية تزيد فرصك في الحصول على تمويل كامل أو جزئي.</div>
+          <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-passport"></i></div>
+          <div class="service-title">تأشيرات الطلاب</div>
+          <div class="service-desc">نتولى إجراءات التأشيرة الطلابية من الألف إلى الياء بنسبة نجاح تفوق 98%، مع توجيه ودعم متواصل طوال العملية.</div>
+          <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-1">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-language"></i></div>
+          <div class="service-title">الاختبارات اللغوية</div>
+          <div class="service-desc">نوفر تدريباً مكثفاً للـ IELTS وTOEFL وSAT وGMAT مع مدربين متخصصين لضمان النتيجة المطلوبة في أسرع وقت.</div>
+          <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-2">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-home"></i></div>
+          <div class="service-title">السكن والاستقبال</div>
+          <div class="service-desc">نساعدك في إيجاد السكن المناسب قرب الجامعة، وتنظيم خدمات الاستقبال والتوجيه فور وصولك إلى البلد المضيف.</div>
+          <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="service-title">التخطيط المهني</div>
+          <div class="service-desc">نضع معك خطة مستقبلية متكاملة تربط تخصصك الأكاديمي بسوق العمل، وتضمن لك فرصاً مهنية مميزة بعد التخرج.</div>
+          <a href="#contact" class="service-link">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DESTINATIONS ═══ -->
+<section id="destinations">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">وجهات الدراسة</div>
+      <h2 class="section-title">اختر <span class="gold">وجهتك المثالية</span></h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="section-sub mx-auto">نوفر خدماتنا في أكثر من 30 دولة حول العالم، مع شراكات حصرية مع أبرز الجامعات الدولية.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-1">
+        <div class="dest-card dest-1">
+          <div class="dest-bg"></div>
+          <div class="dest-emoji">🎓</div>
+          <div class="dest-overlay"></div>
+          <div class="dest-badge">الأكثر طلباً</div>
+          <div class="dest-content">
+            <div class="dest-flag">🇬🇧</div>
+            <div class="dest-name">المملكة المتحدة</div>
+            <div class="dest-programs">Oxford • Cambridge • Imperial • UCL</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-2">
+        <div class="dest-card dest-2">
+          <div class="dest-bg"></div>
+          <div class="dest-emoji">🌎</div>
+          <div class="dest-overlay"></div>
+          <div class="dest-content">
+            <div class="dest-flag">🇺🇸</div>
+            <div class="dest-name">الولايات المتحدة</div>
+            <div class="dest-programs">Harvard • MIT • Stanford • Yale</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-3">
+        <div class="dest-card dest-3">
+          <div class="dest-bg"></div>
+          <div class="dest-emoji">🍁</div>
+          <div class="dest-overlay"></div>
+          <div class="dest-badge">سهل الهجرة</div>
+          <div class="dest-content">
+            <div class="dest-flag">🇨🇦</div>
+            <div class="dest-name">كندا</div>
+            <div class="dest-programs">Toronto • McGill • UBC • Waterloo</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-1">
+        <div class="dest-card dest-4">
+          <div class="dest-bg"></div>
+          <div class="dest-emoji">🦘</div>
+          <div class="dest-overlay"></div>
+          <div class="dest-content">
+            <div class="dest-flag">🇦🇺</div>
+            <div class="dest-name">أستراليا</div>
+            <div class="dest-programs">Melbourne • Sydney • ANU • Monash</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-2">
+        <div class="dest-card dest-5">
+          <div class="dest-bg"></div>
+          <div class="dest-emoji">🏛️</div>
+          <div class="dest-overlay"></div>
+          <div class="dest-badge">مجاني للعرب</div>
+          <div class="dest-content">
+            <div class="dest-flag">🇩🇪</div>
+            <div class="dest-name">ألمانيا</div>
+            <div class="dest-programs">TU Munich • LMU • Heidelberg</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal reveal-delay-3">
+        <div class="dest-card dest-6">
+          <div class="dest-bg"></div>
+          <div class="dest-emoji">🗼</div>
+          <div class="dest-overlay"></div>
+          <div class="dest-content">
+            <div class="dest-flag">🇫🇷</div>
+            <div class="dest-name">فرنسا</div>
+            <div class="dest-programs">Paris-Sorbonne • Sciences Po • CentraleSupélec</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCHOLARSHIPS ═══ -->
+<section id="scholarships">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">المنح الدراسية</div>
+      <h2 class="section-title">فرص تمويل <span class="gold">لا تعوّض</span></h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="section-sub mx-auto">نساعدك في الوصول إلى مئات المنح الدراسية الحكومية والجامعية والمنظمات الدولية.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 reveal reveal-delay-1">
+        <div class="scholarship-card">
+          <div class="schol-icon">🏛️</div>
+          <div class="schol-title">منحة Chevening البريطانية</div>
+          <div class="schol-amount">تغطية 100%</div>
+          <div class="schol-desc">تشمل الرسوم الدراسية، المعيشة، تذاكر السفر وكل المصاريف.</div>
+          <div class="schol-tag">حكومية - بريطانيا</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal reveal-delay-2">
+        <div class="scholarship-card">
+          <div class="schol-icon">🦅</div>
+          <div class="schol-title">منحة Fulbright الأمريكية</div>
+          <div class="schol-amount">تغطية 100%</div>
+          <div class="schol-desc">برنامج تبادل ثقافي مرموق للدراسات العليا في الجامعات الأمريكية.</div>
+          <div class="schol-tag">حكومية - أمريكا</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal reveal-delay-3">
+        <div class="scholarship-card">
+          <div class="schol-icon">🍁</div>
+          <div class="schol-title">منحة Vanier الكندية</div>
+          <div class="schol-amount">50,000 دولار/سنة</div>
+          <div class="schol-desc">للدكتوراه والبحث العلمي في الجامعات الكندية المرموقة.</div>
+          <div class="schol-tag">حكومية - كندا</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal reveal-delay-4">
+        <div class="scholarship-card">
+          <div class="schol-icon">🌟</div>
+          <div class="schol-title">المنح الجامعية المباشرة</div>
+          <div class="schol-amount">حتى 80%</div>
+          <div class="schol-desc">شراكات حصرية مع جامعات تمنح طلابنا خصومات وإعفاءات مميزة.</div>
+          <div class="schol-tag">حصري - أعمال حربي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">آلية العمل</div>
+      <h2 class="section-title">مسيرتك في <span class="gold">6 خطوات</span></h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="section-sub mx-auto">رحلتك نحو الجامعة الدولية أبسط مما تتخيل — نحن نوجهك في كل خطوة.</p>
+    </div>
+    <div class="row g-4 reveal">
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="process-step">
+          <div class="step-number"><i class="fas fa-comments step-icon"></i></div>
+          <div class="step-title">الاستشارة المجانية</div>
+          <div class="step-desc">تحليل ملفك ومناقشة طموحاتك</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="process-step">
+          <div class="step-number"><i class="fas fa-search step-icon"></i></div>
+          <div class="step-title">اختيار الجامعات</div>
+          <div class="step-desc">قائمة مخصصة بأنسب الخيارات لك</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="process-step">
+          <div class="step-number"><i class="fas fa-file-alt step-icon"></i></div>
+          <div class="step-title">إعداد الطلبات</div>
+          <div class="step-desc">ملفات تقديم احترافية تبرز تميزك</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="process-step">
+          <div class="step-number"><i class="fas fa-trophy step-icon"></i></div>
+          <div class="step-title">القبول الجامعي</div>
+          <div class="step-desc">استلام خطابات القبول والمنح</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="process-step">
+          <div class="step-number"><i class="fas fa-passport step-icon"></i></div>
+          <div class="step-title">التأشيرة</div>
+          <div class="step-desc">إعداد أوراق التأشيرة كاملة</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="process-step">
+          <div class="step-number"><i class="fas fa-plane step-icon"></i></div>
+          <div class="step-title">الانطلاق</div>
+          <div class="step-desc">استقبال وتوجيه عند الوصول</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats">
+  <div class="container position-relative" style="z-index:1">
+    <div class="row g-4">
+      <div class="col-lg-3 col-sm-6 reveal reveal-delay-1">
+        <div class="stat-box">
+          <div class="stat-num counter" data-target="5000"><span>0</span><span class="stat-plus">+</span></div>
+          <div class="stat-label">طالب وطالبة ناجحون</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 reveal reveal-delay-2">
+        <div class="stat-box">
+          <div class="stat-num counter" data-target="200"><span>0</span><span class="stat-plus">+</span></div>
+          <div class="stat-label">جامعة شريكة عالمية</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 reveal reveal-delay-3">
+        <div class="stat-box">
+          <div class="stat-num counter" data-target="98"><span>0</span><span class="stat-plus">%</span></div>
+          <div class="stat-label">نسبة القبول والنجاح</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-sm-6 reveal reveal-delay-4">
+        <div class="stat-box">
+          <div class="stat-num counter" data-target="30"><span>0</span><span class="stat-plus">+</span></div>
+          <div class="stat-label">دولة حول العالم</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">قصص النجاح</div>
+      <h2 class="section-title">طلاب تحوّل <span class="gold">حلمهم حقيقة</span></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 reveal reveal-delay-1">
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <p class="test-text">كنت أحلم بالدراسة في لندن وكنت أعتقد أنه مستحيل. فريق أعمال عثمان حربي رافقني خطوة بخطوة من إعداد الأوراق حتى حصلت على قبول من King's College وتأشيرة في أقل من 3 أسابيع!</p>
+          <div class="test-author">
+            <div class="test-avatar">سم</div>
+            <div>
+              <div class="test-stars">★★★★★</div>
+              <div class="test-name">سارة محمد الغامدي</div>
+              <div class="test-university">King's College London • ماجستير تسويق</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal reveal-delay-2">
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <p class="test-text">حصلت على منحة دراسية كاملة 100% في جامعة تورنتو الكندية بفضل متابعة الفريق المتميز وإعداد ملف تقديم احترافي. لم أتوقع أن تكون العملية بهذه السلاسة!</p>
+          <div class="test-author">
+            <div class="test-avatar">عخ</div>
+            <div>
+              <div class="test-stars">★★★★★</div>
+              <div class="test-name">عبدالله خالد العتيبي</div>
+              <div class="test-university">University of Toronto • هندسة حاسوب</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal reveal-delay-3">
+        <div class="testimonial-card">
+          <div class="quote-icon">"</div>
+          <p class="test-text">ساعدني الفريق في اختيار التخصص المناسب وقدّم لي قائمة بـ 5 جامعات تناسب معدّلي وإمكاناتي. قُبلت في 4 منها! التجربة كانت استثنائية والمتابعة لم تنقطع حتى وصولي لأستراليا.</p>
+          <div class="test-author">
+            <div class="test-avatar">نح</div>
+            <div>
+              <div class="test-stars">★★★★★</div>
+              <div class="test-name">نورة حسين القحطاني</div>
+              <div class="test-university">University of Melbourne • طب</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-5 reveal">
+          <div class="section-eyebrow">الأسئلة الشائعة</div>
+          <h2 class="section-title">إجابات لكل <span class="gold">تساؤلاتك</span></h2>
+          <div class="section-divider mx-auto"></div>
+        </div>
+        <div id="faqAccordion" class="reveal">
+          <div class="faq-item active">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ما هي تكلفة الاستشارة الأولى؟
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer open">الاستشارة الأولى مجانية تماماً وبدون أي التزام. يمكنك حجز جلسة مع أحد مستشارينا المتخصصين لمناقشة أهدافك وخياراتك المتاحة.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ما هو المعدل الدراسي المطلوب للقبول في الجامعات الأجنبية؟
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">يختلف المعدل المطلوب حسب الجامعة والتخصص. عموماً، المعدل 3.0 فأعلى من أصل 4 يفتح فرصاً واسعة. لكننا نعمل مع طلاب بمعدلات مختلفة ونجد لهم الخيارات الأنسب.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              كم تستغرق عملية التقديم والقبول؟
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">عادةً تستغرق العملية من 3 إلى 6 أشهر للتقديم والحصول على القبول، ثم شهر إضافي لإجراءات التأشيرة. ننصح بالبدء مبكراً لتجنب ضغط المواعيد النهائية.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              هل تساعدون في الحصول على المنح الدراسية؟
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">نعم، لدينا فريق متخصص في المنح الدراسية يبحث عن أفضل الفرص المتاحة ويساعدك في إعداد ملف تقديم احترافي يزيد فرصك بشكل كبير. وفّرنا لطلابنا ما يزيد عن 50 مليون ريال من المنح.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ماذا يحدث إذا رُفض طلبي؟
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">نسبة رفض الطلبات لدينا أقل من 2%، ودائماً نُقدّم للجامعات بديلة لحماية مستقبلك. في حال الرفض، نتولى المراجعة والاستئناف أو التقديم لجامعات أخرى حتى تحصل على القبول.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              هل تقدمون خدمات ما بعد السفر؟
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">بالتأكيد! خدمتنا لا تنتهي عند حصولك على التأشيرة. نوفر خدمات الاستقبال، مساعدة في السكن، فتح الحساب البنكي، التسجيل الجامعي، وكل ما تحتاجه خلال أول 3 أشهر من وصولك.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-eyebrow">تواصل معنا</div>
+      <h2 class="section-title">ابدأ رحلتك <span class="gold">اليوم</span></h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="section-sub mx-auto">تحدث مع مستشارنا مجاناً واحصل على خطة مخصصة لمستقبلك الأكاديمي.</p>
+    </div>
+    <div class="reveal">
+      <div class="contact-wrap">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <h3 style="font-weight:800; font-size:1.4rem; margin-bottom:28px">معلومات التواصل</h3>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <div class="contact-info-label">العنوان</div>
+                <div class="contact-info-val">الرياض، المملكة العربية السعودية<br>حي العليا، برج المملكة - الطابق 12</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <div class="contact-info-label">الهاتف</div>
+                <div class="contact-info-val">+966 50 000 0000</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="contact-info-label">البريد الإلكتروني</div>
+                <div class="contact-info-val">info@oharbi.sa</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="contact-info-label">أوقات العمل</div>
+                <div class="contact-info-val">الأحد - الخميس: 9:00ص - 6:00م</div>
+              </div>
+            </div>
+            <div class="social-links">
+              <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <h3 style="font-weight:800; font-size:1.4rem; margin-bottom:28px">احجز استشارتك المجانية</h3>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-custom">الاسم الكامل *</label>
+                <input type="text" class="form-control-custom" placeholder="أدخل اسمك الكامل">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">رقم الجوال *</label>
+                <input type="tel" class="form-control-custom" placeholder="+966 5X XXX XXXX">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">البريد الإلكتروني *</label>
+                <input type="email" class="form-control-custom" placeholder="your@email.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">المستوى الدراسي</label>
+                <select class="form-control-custom">
+                  <option value="">اختر المرحلة</option>
+                  <option>بكالوريوس</option>
+                  <option>ماجستير</option>
+                  <option>دكتوراه</option>
+                  <option>دبلوم</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">الوجهة المفضلة</label>
+                <select class="form-control-custom">
+                  <option value="">اختر الدولة</option>
+                  <option>المملكة المتحدة</option>
+                  <option>الولايات المتحدة</option>
+                  <option>كندا</option>
+                  <option>أستراليا</option>
+                  <option>ألمانيا</option>
+                  <option>فرنسا</option>
+                  <option>غير محدد</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-custom">رسالتك</label>
+                <textarea class="form-control-custom" rows="4" placeholder="أخبرنا عن تخصصك وأهدافك الدراسية..."></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn-gold w-100 justify-content-center" onclick="submitForm()">
+                  <i class="fas fa-paper-plane"></i> أرسل طلبك الآن — مجاناً
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand"><span>أعمال</span> عثمان حربي</div>
+        <p class="footer-desc">شريكك الموثوق نحو الجامعات العالمية. نساعد الطلاب العرب على تحقيق أحلامهم الأكاديمية في أرقى المؤسسات التعليمية حول العالم.</p>
+        <div class="social-links mt-4">
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <div class="footer-title">خدماتنا</div>
+        <a href="#services" class="footer-link">القبول الجامعي</a>
+        <a href="#scholarships" class="footer-link">المنح الدراسية</a>
+        <a href="#services" class="footer-link">تأشيرات الطلاب</a>
+        <a href="#services" class="footer-link">الاختبارات اللغوية</a>
+        <a href="#services" class="footer-link">التخطيط المهني</a>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <div class="footer-title">وجهاتنا</div>
+        <a href="#destinations" class="footer-link">المملكة المتحدة</a>
+        <a href="#destinations" class="footer-link">الولايات المتحدة</a>
+        <a href="#destinations" class="footer-link">كندا</a>
+        <a href="#destinations" class="footer-link">أستراليا</a>
+        <a href="#destinations" class="footer-link">ألمانيا وفرنسا</a>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <div class="footer-title">النشرة البريدية</div>
+        <p style="color:rgba(255,255,255,0.5); font-size:0.85rem; margin-bottom:16px">اشترك ليصلك آخر أخبار المنح الدراسية والفرص الأكاديمية.</p>
+        <div class="d-flex gap-2">
+          <input type="email" class="form-control-custom flex-1" placeholder="بريدك الإلكتروني" style="flex:1">
+          <button class="btn-gold" style="padding:12px 18px; white-space:nowrap; font-size:0.85rem;" onclick="subscribeNewsletter(this)">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+      <span>© 2024 أعمال عثمان حربي — جميع الحقوق محفوظة</span>
+      <span>
+        <a href="#" style="color:inherit; text-decoration:none; margin-left:16px">سياسة الخصوصية</a>
+        <a href="#" style="color:inherit; text-decoration:none; margin-left:16px">الشروط والأحكام</a>
+        <a href="#contact" style="color:var(--gold-light); text-decoration:none">تواصل معنا</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- Success Toast -->
+<div id="successToast" class="success-toast">
+  <i class="fas fa-check-circle" style="color:#22c55e; font-size:1.2rem;"></i>
+  تم إرسال طلبك بنجاح! سيتواصل معك فريقنا خلال 24 ساعة.
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObserver.observe(el));
+
+// ─── COUNTER ───
+let countersDone = false;
+function animateCounters() {
+  if (countersDone) return;
+  const statsSection = document.getElementById('stats');
+  const rect = statsSection.getBoundingClientRect();
+  if (rect.top < window.innerHeight - 100) {
+    countersDone = true;
+    document.querySelectorAll('.counter').forEach(counter => {
+      const target = parseInt(counter.dataset.target);
+      const numSpan = counter.querySelector('span');
+      let current = 0;
+      const step = target / 80;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        numSpan.textContent = Math.floor(current).toLocaleString('ar-SA');
+        if (current >= target) clearInterval(timer);
+      }, 20);
+    });
+  }
+}
+window.addEventListener('scroll', animateCounters);
+animateCounters();
+
+// ─── FAQ ───
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const answer = item.querySelector('.faq-answer');
+  const isActive = item.classList.contains('active');
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('active');
+    i.querySelector('.faq-answer').classList.remove('open');
+  });
+  if (!isActive) {
+    item.classList.add('active');
+    answer.classList.add('open');
+  }
+}
+
+// ─── SMOOTH SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const navH = document.getElementById('mainNav').offsetHeight + 10;
+      window.scrollTo({ top: target.offsetTop - navH, behavior: 'smooth' });
+      const collapse = document.getElementById('navMenu');
+      if (collapse.classList.contains('show')) {
+        bootstrap.Collapse.getInstance(collapse)?.hide();
+      }
+    }
+  });
+});
+
+// ─── FORM SUBMIT ───
+function submitForm() {
+  const toast = document.getElementById('successToast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+function subscribeNewsletter(btn) {
+  btn.innerHTML = '<i class="fas fa-check"></i>';
+  btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-arrow-left"></i>';
+    btn.style.background = '';
+  }, 2500);
+}
+
+// ─── HERO ENTRANCE ───
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('#hero').style.opacity = '1';
+});
+</script>
+</body>
+</html>
